@@ -44,7 +44,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         .gold-gradient-text {
-            background: linear-[#D4AF37], linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA820A 100%);
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA820A 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -63,14 +63,14 @@
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-4">
                 <span class="flex items-center"><i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1 text-gold-500"></i> Naaldwijk, Zuid-Holland</span>
-                <span class="hidden sm:flex items-center"><i data-lucide="clock" class="w-3.5 h-3.5 mr-1 text-gold-500"></i> Ma-Za: 10:00 - 21:00</span>
+                <span class="hidden sm:flex items-center"><i data-lucide="clock" class="w-3.5 h-3.5 mr-1 text-gold-500"></i> <span data-i18n="top-hours">Ma-Za: 10:00 - 21:00</span></span>
             </div>
             <div class="flex items-center space-x-6">
                 <!-- Language Toggle -->
                 <div class="flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider">
-                    <button id="lang-nl" onclick="setLanguage('nl')" class="text-gold-400 underline font-bold">NL</button>
+                    <button type="button" id="lang-nl" onclick="setLanguage('nl')" class="text-gold-400 underline font-bold px-1 py-0.5">NL</button>
                     <span class="text-stone-600">|</span>
-                    <button id="lang-en" onclick="setLanguage('en')" class="text-stone-400 hover:text-gold-400 transition">EN</button>
+                    <button type="button" id="lang-en" onclick="setLanguage('en')" class="text-stone-400 hover:text-gold-400 transition px-1 py-0.5">EN</button>
                 </div>
                 <a href="tel:+31633099865" class="text-stone-200 hover:text-gold-400 transition flex items-center font-medium">
                     <i data-lucide="phone" class="w-3.5 h-3.5 mr-1 text-gold-500"></i> +31 6 33099865
@@ -111,7 +111,7 @@
             </div>
 
             <!-- Mobile menu button -->
-            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 text-maroon-900 focus:outline-none">
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu" class="md:hidden p-2 text-maroon-900 focus:outline-none">
                 <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
                 <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
             </button>
@@ -119,12 +119,19 @@
 
         <!-- Mobile dropdown menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-stone-200 px-6 pt-4 pb-6 space-y-4 text-center">
+            <!-- Mobile Language Switcher -->
+            <div class="flex justify-center items-center space-x-3 py-2 border-b border-stone-200 text-xs font-semibold uppercase tracking-wider">
+                <button type="button" id="mobile-lang-nl" onclick="setLanguage('nl')" class="text-gold-700 font-bold underline px-2 py-1">NL</button>
+                <span class="text-stone-400">|</span>
+                <button type="button" id="mobile-lang-en" onclick="setLanguage('en')" class="text-stone-500 hover:text-gold-700 transition px-2 py-1">EN</button>
+            </div>
+
             <a href="#about" onclick="toggleMobileMenu()" data-i18n="nav-about" class="block text-stone-800 font-medium py-2 hover:text-maroon-800">Over Ons</a>
             <a href="#treatments" onclick="toggleMobileMenu()" data-i18n="nav-treatments" class="block text-stone-800 font-medium py-2 hover:text-maroon-800">Behandelingen</a>
             <a href="#prices" onclick="toggleMobileMenu()" data-i18n="nav-prices" class="block text-stone-800 font-medium py-2 hover:text-maroon-800">Prijzen</a>
             <a href="#reviews" onclick="toggleMobileMenu()" data-i18n="nav-reviews" class="block text-stone-800 font-medium py-2 hover:text-maroon-800">Ervaringen</a>
             <a href="#contact" onclick="toggleMobileMenu()" data-i18n="nav-contact" class="block text-stone-800 font-medium py-2 hover:text-maroon-800">Contact</a>
-            <a href="#booking" onclicktoggleMobileMenu()" data-i18n="cta-book" class="inline-block w-full py-3 bg-maroon-900 text-gold-400 text-xs uppercase tracking-widest font-semibold rounded-full">
+            <a href="#booking" onclick="toggleMobileMenu()" data-i18n="cta-book" class="inline-block w-full py-3 bg-maroon-900 text-gold-400 text-xs uppercase tracking-widest font-semibold rounded-full">
                 Afspraak Maken
             </a>
         </div>
@@ -192,16 +199,16 @@
                         Klassieke Thaise Massagetherapie in een Rustgevende Ambiance
                     </h2>
                     <p class="text-stone-600 leading-relaxed mb-4" data-i18n="about-p1">
-                        Bij <strong>Sirirat Thaise Massage</strong> combineren we eeuwenoude Thaise geneeskundige tradities met moderne ontspanningstechnieken. Onze praktijk biedt een warme, serene plek waar u volledig kunt ontsnappen aan de dagelijkse drukte.
+                        Bij Sirirat Thaise Massage combineren we eeuwenoude Thaise geneeskundige tradities met moderne ontspanningstechnieken. Onze praktijk biedt een warme, serene plek waar u volledig kunt ontsnappen aan de dagelijkse drukte.
                     </p>
                     <p class="text-stone-600 leading-relaxed mb-6" data-i18n="about-p2">
                         Of u nu komt voor verlichting van fysieke klachten zoals rug- en nekpijn, of simpelweg wilt genieten van een ontspannende oliemassage, wij stemmen elke behandeling af op uw specifieke behoeften.
                     </p>
 
                     <ul class="space-y-3 mb-8 text-sm text-stone-700">
-                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 mr-3"></i> <span data-i18n="about-f1">Gespecialiseerd in drukpunt- en stretchoefeningen (Sen-lijnen)</span></li>
-                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 mr-3"></i> <span data-i18n="about-f2">Hygiënische, comfortabele en verwarmde massagekamers</span></li>
-                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 mr-3"></i> <span data-i18n="about-f3">Warme Thaise kruidenthee na afloop van elke behandeling</span></li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 mr-3 flex-shrink-0"></i> <span data-i18n="about-f1">Gespecialiseerd in drukpunt- en stretchoefeningen (Sen-lijnen)</span></li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 mr-3 flex-shrink-0"></i> <span data-i18n="about-f2">Hygiënische, comfortabele en verwarmde massagekamers</span></li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-600 mr-3 flex-shrink-0"></i> <span data-i18n="about-f3">Warme Thaise kruidenthee na afloop van elke behandeling</span></li>
                     </ul>
 
                     <div class="p-4 bg-cream-100 border-l-4 border-gold-500 rounded-r-lg">
@@ -248,7 +255,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-4">
                             <h3 class="font-serif text-xl font-bold text-maroon-900" data-i18n="t1-title">Traditionele Thaise Massage</h3>
-                            <span class="text-gold-700 font-bold text-lg">Vanaf €60</span>
+                            <span class="text-gold-700 font-bold text-lg"><span data-i18n="price-from">Vanaf</span> €60</span>
                         </div>
                         <span class="inline-block px-3 py-1 bg-cream-200 text-maroon-900 text-[10px] uppercase tracking-wider font-semibold rounded-full mb-4" data-i18n="t1-badge">Drukpunt & Stretch</span>
                         <p class="text-stone-600 text-sm leading-relaxed mb-6" data-i18n="t1-desc">
@@ -257,7 +264,9 @@
                     </div>
                     <div class="border-t border-stone-200 pt-4 flex justify-between items-center text-xs text-stone-500 font-medium">
                         <span>60 min / 90 min</span>
-                        <a href="#booking" onclick="selectTreatment('Traditionele Thaise Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center" data-i18n="select-btn">Selecteer <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i></a>
+                        <a href="#booking" onclick="selectTreatment('Traditionele Thaise Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center">
+                            <span data-i18n="select-btn">Selecteer</span> <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
                     </div>
                 </div>
 
@@ -267,7 +276,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-4">
                             <h3 class="font-serif text-xl font-bold text-maroon-900" data-i18n="t2-title">Thaise Ontspanningsolie Massage</h3>
-                            <span class="text-gold-700 font-bold text-lg">Vanaf €65</span>
+                            <span class="text-gold-700 font-bold text-lg"><span data-i18n="price-from">Vanaf</span> €65</span>
                         </div>
                         <span class="inline-block px-3 py-1 bg-cream-200 text-maroon-900 text-[10px] uppercase tracking-wider font-semibold rounded-full mb-4" data-i18n="t2-badge">Zacht & Rustgevend</span>
                         <p class="text-stone-600 text-sm leading-relaxed mb-6" data-i18n="t2-desc">
@@ -276,7 +285,9 @@
                     </div>
                     <div class="border-t border-stone-200 pt-4 flex justify-between items-center text-xs text-stone-500 font-medium">
                         <span>60 min / 90 min</span>
-                        <a href="#booking" onclick="selectTreatment('Thaise Ontspanningsolie Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center" data-i18n="select-btn">Selecteer <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i></a>
+                        <a href="#booking" onclick="selectTreatment('Thaise Ontspanningsolie Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center">
+                            <span data-i18n="select-btn">Selecteer</span> <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
                     </div>
                 </div>
 
@@ -285,7 +296,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-4">
                             <h3 class="font-serif text-xl font-bold text-maroon-900" data-i18n="t3-title">Nek, Schouder & Rug Massage</h3>
-                            <span class="text-gold-700 font-bold text-lg">Vanaf €40</span>
+                            <span class="text-gold-700 font-bold text-lg"><span data-i18n="price-from">Vanaf</span> €40</span>
                         </div>
                         <span class="inline-block px-3 py-1 bg-cream-200 text-maroon-900 text-[10px] uppercase tracking-wider font-semibold rounded-full mb-4" data-i18n="t3-badge">Doelgericht</span>
                         <p class="text-stone-600 text-sm leading-relaxed mb-6" data-i18n="t3-desc">
@@ -294,7 +305,9 @@
                     </div>
                     <div class="border-t border-stone-200 pt-4 flex justify-between items-center text-xs text-stone-500 font-medium">
                         <span>30 min / 60 min</span>
-                        <a href="#booking" onclick="selectTreatment('Nek, Schouder & Rug Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center" data-i18n="select-btn">Selecteer <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i></a>
+                        <a href="#booking" onclick="selectTreatment('Nek, Schouder & Rug Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center">
+                            <span data-i18n="select-btn">Selecteer</span> <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
                     </div>
                 </div>
 
@@ -303,7 +316,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-4">
                             <h3 class="font-serif text-xl font-bold text-maroon-900" data-i18n="t4-title">Thaise Kruidenstempel Massage</h3>
-                            <span class="text-gold-700 font-bold text-lg">Vanaf €75</span>
+                            <span class="text-gold-700 font-bold text-lg"><span data-i18n="price-from">Vanaf</span> €75</span>
                         </div>
                         <span class="inline-block px-3 py-1 bg-cream-200 text-maroon-900 text-[10px] uppercase tracking-wider font-semibold rounded-full mb-4" data-i18n="t4-badge">Warmte & Zuivering</span>
                         <p class="text-stone-600 text-sm leading-relaxed mb-6" data-i18n="t4-desc">
@@ -312,7 +325,9 @@
                     </div>
                     <div class="border-t border-stone-200 pt-4 flex justify-between items-center text-xs text-stone-500 font-medium">
                         <span>60 min / 90 min</span>
-                        <a href="#booking" onclick="selectTreatment('Thaise Kruidenstempel Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center" data-i18n="select-btn">Selecteer <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i></a>
+                        <a href="#booking" onclick="selectTreatment('Thaise Kruidenstempel Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center">
+                            <span data-i18n="select-btn">Selecteer</span> <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
                     </div>
                 </div>
 
@@ -321,7 +336,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-4">
                             <h3 class="font-serif text-xl font-bold text-maroon-900" data-i18n="t5-title">Voetreflexologie</h3>
-                            <span class="text-gold-700 font-bold text-lg">Vanaf €45</span>
+                            <span class="text-gold-700 font-bold text-lg"><span data-i18n="price-from">Vanaf</span> €45</span>
                         </div>
                         <span class="inline-block px-3 py-1 bg-cream-200 text-maroon-900 text-[10px] uppercase tracking-wider font-semibold rounded-full mb-4" data-i18n="t5-badge">Balans & Drukpunten</span>
                         <p class="text-stone-600 text-sm leading-relaxed mb-6" data-i18n="t5-desc">
@@ -330,7 +345,9 @@
                     </div>
                     <div class="border-t border-stone-200 pt-4 flex justify-between items-center text-xs text-stone-500 font-medium">
                         <span>45 min / 60 min</span>
-                        <a href="#booking" onclick="selectTreatment('Voetreflexologie')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center" data-i18n="select-btn">Selecteer <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i></a>
+                        <a href="#booking" onclick="selectTreatment('Voetreflexologie')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center">
+                            <span data-i18n="select-btn">Selecteer</span> <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
                     </div>
                 </div>
 
@@ -339,7 +356,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-4">
                             <h3 class="font-serif text-xl font-bold text-maroon-900" data-i18n="t6-title">Duo Massage</h3>
-                            <span class="text-gold-700 font-bold text-lg">Vanaf €120</span>
+                            <span class="text-gold-700 font-bold text-lg"><span data-i18n="price-from">Vanaf</span> €120</span>
                         </div>
                         <span class="inline-block px-3 py-1 bg-cream-200 text-maroon-900 text-[10px] uppercase tracking-wider font-semibold rounded-full mb-4" data-i18n="t6-badge">Samen Genieten</span>
                         <p class="text-stone-600 text-sm leading-relaxed mb-6" data-i18n="t6-desc">
@@ -348,7 +365,9 @@
                     </div>
                     <div class="border-t border-stone-200 pt-4 flex justify-between items-center text-xs text-stone-500 font-medium">
                         <span>60 min / 90 min</span>
-                        <a href="#booking" onclick="selectTreatment('Duo Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center" data-i18n="select-btn">Selecteer <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i></a>
+                        <a href="#booking" onclick="selectTreatment('Duo Massage')" class="text-maroon-800 font-bold hover:text-gold-600 flex items-center">
+                            <span data-i18n="select-btn">Selecteer</span> <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
                     </div>
                 </div>
 
@@ -364,8 +383,8 @@
                 <h2 class="text-3xl font-serif font-bold text-maroon-900" data-i18n="prices-title">Prijzenoverzicht</h2>
             </div>
 
-            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-                <table class="w-full text-left border-collapse text-sm">
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm min-w-[500px]">
                     <thead>
                         <tr class="bg-maroon-900 text-gold-400 font-serif text-xs uppercase tracking-wider">
                             <th class="p-4 sm:p-5" data-i18n="th-service">Behandeling</th>
@@ -430,7 +449,7 @@
                 <p class="text-stone-300 text-sm leading-relaxed mb-6" data-i18n="success-desc">
                     Wij hebben uw reserveringsverzoek ontvangen. Wij nemen binnenkort contact met u op om uw afspraak te bevestigen.
                 </p>
-                <button onclick="resetBookingForm()" class="px-6 py-2.5 bg-gold-500 text-maroon-950 text-xs uppercase tracking-widest font-bold rounded-full">
+                <button onclick="resetBookingForm()" data-i18n="new-booking-btn" class="px-6 py-2.5 bg-gold-500 text-maroon-950 text-xs uppercase tracking-widest font-bold rounded-full">
                     Nieuwe Reservering
                 </button>
             </div>
@@ -441,7 +460,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-xs uppercase tracking-wider text-stone-300 mb-2 font-semibold" data-i18n="form-name">Naam *</label>
-                        <input type="text" required placeholder="bijv. Sanne de Jong" class="w-full bg-maroon-900 border border-stone-700 focus:border-gold-500 rounded-lg px-4 py-3 text-sm text-stone-100 placeholder-stone-500 focus:outline-none">
+                        <input type="text" required data-i18n-ph="ph-name" placeholder="bijv. Sanne de Jong" class="w-full bg-maroon-900 border border-stone-700 focus:border-gold-500 rounded-lg px-4 py-3 text-sm text-stone-100 placeholder-stone-500 focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs uppercase tracking-wider text-stone-300 mb-2 font-semibold" data-i18n="form-phone">Telefoonnummer (WhatsApp) *</label>
@@ -457,12 +476,12 @@
                     <div>
                         <label class="block text-xs uppercase tracking-wider text-stone-300 mb-2 font-semibold" data-i18n="form-treatment">Kies Behandeling *</label>
                         <select id="treatment-select" required class="w-full bg-maroon-900 border border-stone-700 focus:border-gold-500 rounded-lg px-4 py-3 text-sm text-stone-100 focus:outline-none">
-                            <option value="Traditionele Thaise Massage">Traditionele Thaise Massage</option>
-                            <option value="Thaise Ontspanningsolie Massage">Thaise Ontspanningsolie Massage</option>
-                            <option value="Nek, Schouder & Rug Massage">Nek, Schouder & Rug Massage</option>
-                            <option value="Thaise Kruidenstempel Massage">Thaise Kruidenstempel Massage</option>
-                            <option value="Voetreflexologie">Voetreflexologie</option>
-                            <option value="Duo Massage">Duo Massage</option>
+                            <option value="Traditionele Thaise Massage" data-i18n="t1-title">Traditionele Thaise Massage</option>
+                            <option value="Thaise Ontspanningsolie Massage" data-i18n="t2-title">Thaise Ontspanningsolie Massage</option>
+                            <option value="Nek, Schouder & Rug Massage" data-i18n="t3-title">Nek, Schouder & Rug Massage</option>
+                            <option value="Thaise Kruidenstempel Massage" data-i18n="t4-title">Thaise Kruidenstempel Massage</option>
+                            <option value="Voetreflexologie" data-i18n="t5-title">Voetreflexologie</option>
+                            <option value="Duo Massage" data-i18n="t6-title">Duo Massage</option>
                         </select>
                     </div>
                 </div>
@@ -471,9 +490,9 @@
                     <div>
                         <label class="block text-xs uppercase tracking-wider text-stone-300 mb-2 font-semibold" data-i18n="form-duration">Duur *</label>
                         <select required class="w-full bg-maroon-900 border border-stone-700 focus:border-gold-500 rounded-lg px-4 py-3 text-sm text-stone-100 focus:outline-none">
-                            <option value="30 minuten">30 minuten</option>
-                            <option value="60 minuten" selected>60 minuten</option>
-                            <option value="90 minuten">90 minuten</option>
+                            <option value="30 minuten" data-i18n="dur-30">30 minuten</option>
+                            <option value="60 minuten" selected data-i18n="dur-60">60 minuten</option>
+                            <option value="90 minuten" data-i18n="dur-90">90 minuten</option>
                         </select>
                     </div>
                     <div>
@@ -495,7 +514,7 @@
 
                 <div>
                     <label class="block text-xs uppercase tracking-wider text-stone-300 mb-2 font-semibold" data-i18n="form-notes">Opmerkingen of lichamelijke klachten</label>
-                    <textarea rows="3" placeholder="bijv. specifieke klachten aan de onderrug..." class="w-full bg-maroon-900 border border-stone-700 focus:border-gold-500 rounded-lg px-4 py-3 text-sm text-stone-100 placeholder-stone-500 focus:outline-none"></textarea>
+                    <textarea rows="3" data-i18n-ph="ph-notes" placeholder="bijv. specifieke klachten aan de onderrug..." class="w-full bg-maroon-900 border border-stone-700 focus:border-gold-500 rounded-lg px-4 py-3 text-sm text-stone-100 placeholder-stone-500 focus:outline-none"></textarea>
                 </div>
 
                 <button type="submit" data-i18n="form-submit" class="w-full py-4 bg-gold-500 hover:bg-gold-400 text-maroon-950 font-bold text-xs uppercase tracking-widest rounded-lg shadow-lg transition duration-300">
@@ -517,7 +536,7 @@
                     <i data-lucide="star" class="w-5 h-5 fill-current"></i>
                     <i data-lucide="star" class="w-5 h-5 fill-current"></i>
                     <i data-lucide="star" class="w-5 h-5 fill-current"></i>
-                    <span class="text-xs text-stone-600 font-semibold ml-2">4.9 / 5 op Google Reviews</span>
+                    <span class="text-xs text-stone-600 font-semibold ml-2" data-i18n="reviews-rating">4.9 / 5 op Google Reviews</span>
                 </div>
             </div>
 
@@ -526,7 +545,7 @@
                     <div class="flex text-gold-500 mb-3">
                         <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
                     </div>
-                    <p class="text-stone-600 text-sm italic mb-4">"Geweldige ervaring! De ontspanningsmassage was precies wat ik nodig had na een drukke werkweek. Heel professioneel en vriendelijk."</p>
+                    <p class="text-stone-600 text-sm italic mb-4" data-i18n="review-1">"Geweldige ervaring! De ontspanningsmassage was precies wat ik nodig had na een drukke werkweek. Heel professioneel en vriendelijk."</p>
                     <span class="text-xs font-bold text-maroon-900 block">— Karin V.</span>
                 </div>
 
@@ -534,7 +553,7 @@
                     <div class="flex text-gold-500 mb-3">
                         <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
                     </div>
-                    <p class="text-stone-600 text-sm italic mb-4">"Echte traditionele Thaise massage. Mijn nekklachten zijn aanzienlijk verminderd. De praktijk is erg schoon en rustgevend."</p>
+                    <p class="text-stone-600 text-sm italic mb-4" data-i18n="review-2">"Echte traditionele Thaise massage. Mijn nekklachten zijn aanzienlijk verminderd. De praktijk is erg schoon en rustgevend."</p>
                     <span class="text-xs font-bold text-maroon-900 block">— Mark de B.</span>
                 </div>
 
@@ -542,7 +561,7 @@
                     <div class="flex text-gold-500 mb-3">
                         <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
                     </div>
-                    <p class="text-stone-600 text-sm italic mb-4">"Samen met mijn partner de duo-massage gedaan. Het was heerlijk ontspannend. De warme thee na afloop maakte het helemaal af."</p>
+                    <p class="text-stone-600 text-sm italic mb-4" data-i18n="review-3">"Samen met mijn partner de duo-massage gedaan. Het was heerlijk ontspannend. De warme thee na afloop maakte het helemaal af."</p>
                     <span class="text-xs font-bold text-maroon-900 block">— Anouk & Thomas</span>
                 </div>
             </div>
@@ -576,8 +595,8 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-maroon-900" data-i18n="c-hours-title">Openingstijden</h4>
-                                <p class="text-stone-600">Maandag – Zaterdag: 10:00 – 21:00</p>
-                                <p class="text-stone-600">Zondag: Uitsluitend op afspraak</p>
+                                <p class="text-stone-600" data-i18n="c-hours-week">Maandag – Zaterdag: 10:00 – 21:00</p>
+                                <p class="text-stone-600" data-i18n="c-hours-sun">Zondag: Uitsluitend op afspraak</p>
                             </div>
                         </div>
 
@@ -605,7 +624,7 @@
 
                 <!-- Google Maps Embed -->
                 <div class="h-96 rounded-2xl overflow-hidden border border-stone-300 shadow-md">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d316.1028248745693!2d4.208357463979092!3d51.99171662691559!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sspas%20near%20me!5e0!3m2!1sen!2snl!4v1785339666012!5m2!1sen!2snl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d316.1028248745693!2d4.208357463979092!3d51.99171662691559!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sspas%20near%20me!5e0!3m2!1sen!2snl!4v1785339666012!5m2!1sen!2snl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
 
             </div>
@@ -622,13 +641,13 @@
                 <span class="font-serif text-lg text-cream-100 font-bold tracking-wider">SIRIRAT THAISE MASSAGE</span>
             </div>
 
-            <p class="text-xs text-stone-500">
+            <p class="text-xs text-stone-500 text-center" data-i18n="footer-rights">
                 © 2026 Sirirat Thaise Massage. Alle rechten voorbehouden. | KVK: 84920182
             </p>
 
             <div class="flex space-x-6 text-xs text-stone-400">
-                <a href="#" class="hover:text-gold-400 transition">Privacybeleid</a>
-                <a href="#" class="hover:text-gold-400 transition">Algemene Voorwaarden</a>
+                <a href="#" data-i18n="footer-privacy" class="hover:text-gold-400 transition">Privacybeleid</a>
+                <a href="#" data-i18n="footer-terms" class="hover:text-gold-400 transition">Algemene Voorwaarden</a>
             </div>
         </div>
     </footer>
@@ -641,6 +660,7 @@
         // Translations Dictionary
         const translations = {
             nl: {
+                "top-hours": "Ma-Za: 10:00 - 21:00",
                 "nav-about": "Over Ons",
                 "nav-treatments": "Behandelingen",
                 "nav-prices": "Prijzen",
@@ -664,12 +684,13 @@
                 "about-f1": "Gespecialiseerd in drukpunt- en stretchoefeningen (Sen-lijnen)",
                 "about-f2": "Hygiënische, comfortabele en verwarmde massagekamers",
                 "about-f3": "Warme Thaise kruidenthee na afloop van elke behandeling",
-                "about-quote": ""Onze missie is om uw energiebalans te herstellen en u een diep gevoel van welzijn te laten ervaren."",
+                "about-quote": "\"Onze missie is om uw energiebalans te herstellen en u een diep gevoel van welzijn te laten ervaren.\"",
                 "stat-1": "Authentieke Technieken",
                 "stat-2": "Tevreden Klanten",
                 "treatments-subtitle": "Onze Behandelingen",
                 "treatments-title": "Ontdek Onze Thaise Massages",
                 "treatments-desc": "Kies uit onze selectie van traditionele en moderne therapieën. Prijzen zijn inclusief BTW.",
+                "price-from": "Vanaf",
                 "t1-title": "Traditionele Thaise Massage",
                 "t1-badge": "Drukpunt & Stretch",
                 "t1-desc": "Een krachtige massage zonder olie waarbij kleding wordt gedragen. Combineert accupressuur en yogastretches om gewrichten te versoepelen.",
@@ -702,22 +723,38 @@
                 "form-email": "E-mailadres *",
                 "form-treatment": "Kies Behandeling *",
                 "form-duration": "Duur *",
+                "dur-30": "30 minuten",
+                "dur-60": "60 minuten",
+                "dur-90": "90 minuten",
                 "form-date": "Gewenste Datum *",
                 "form-time": "Gewenste Tijd *",
                 "form-notes": "Opmerkingen of lichamelijke klachten",
+                "ph-name": "bijv. Sanne de Jong",
+                "ph-notes": "bijv. specifieke klachten aan de onderrug...",
                 "form-submit": "Verstuur Reserveringsaanvraag",
                 "success-title": "Bedankt voor uw aanvraag!",
                 "success-desc": "Wij hebben uw reserveringsverzoek ontvangen. Wij nemen binnenkort contact met u op om uw afspraak te bevestigen.",
+                "new-booking-btn": "Nieuwe Reservering",
                 "reviews-subtitle": "Klantbeoordelingen",
                 "reviews-title": "Wat Onze Klanten Zeggen",
+                "reviews-rating": "4.9 / 5 op Google Reviews",
+                "review-1": "\"Geweldige ervaring! De ontspanningsmassage was precies wat ik nodig had na een drukke werkweek. Heel professioneel en vriendelijk.\"",
+                "review-2": "\"Echte traditionele Thaise massage. Mijn nekklachten zijn aanzienlijk verminderd. De praktijk is erg schoon en rustgevend.\"",
+                "review-3": "\"Samen met mijn partner de duo-massage gedaan. Het was heerlijk ontspannend. De warme thee na afloop maakte het helemaal af.\"",
                 "contact-subtitle": "Contact & Locatie",
                 "contact-title": "Kom Langs in Onze Praktijk",
                 "c-address-title": "Adres",
                 "c-hours-title": "Openingstijden",
+                "c-hours-week": "Maandag – Zaterdag: 10:00 – 21:00",
+                "c-hours-sun": "Zondag: Uitsluitend op afspraak",
                 "c-phone-title": "Telefoon & WhatsApp",
-                "c-email-title": "E-mail"
+                "c-email-title": "E-mail",
+                "footer-rights": "© 2026 Sirirat Thaise Massage. Alle rechten voorbehouden. | KVK: 84920182",
+                "footer-privacy": "Privacybeleid",
+                "footer-terms": "Algemene Voorwaarden"
             },
             en: {
+                "top-hours": "Mon-Sat: 10:00 - 21:00",
                 "nav-about": "About Us",
                 "nav-treatments": "Treatments",
                 "nav-prices": "Pricing",
@@ -741,12 +778,13 @@
                 "about-f1": "Specialized in pressure point and stretching techniques (Sen lines)",
                 "about-f2": "Hygienic, comfortable, and heated massage rooms",
                 "about-f3": "Warm Thai herbal tea served after every session",
-                "about-quote": ""Our mission is to restore your energy balance and leave you with a profound sense of well-being."",
+                "about-quote": "\"Our mission is to restore your energy balance and leave you with a profound sense of well-being.\"",
                 "stat-1": "Authentic Techniques",
                 "stat-2": "Satisfied Clients",
                 "treatments-subtitle": "Our Treatments",
                 "treatments-title": "Explore Our Thai Massages",
                 "treatments-desc": "Choose from our selection of traditional and modern therapies. Prices include VAT.",
+                "price-from": "From",
                 "t1-title": "Traditional Thai Massage",
                 "t1-badge": "Acupressure & Stretch",
                 "t1-desc": "An invigorating oil-free massage performed through light clothing. Combines acupressure and yoga stretches to improve flexibility.",
@@ -779,24 +817,39 @@
                 "form-email": "Email Address *",
                 "form-treatment": "Select Treatment *",
                 "form-duration": "Duration *",
+                "dur-30": "30 minutes",
+                "dur-60": "60 minutes",
+                "dur-90": "90 minutes",
                 "form-date": "Preferred Date *",
                 "form-time": "Preferred Time *",
                 "form-notes": "Notes or physical concerns",
+                "ph-name": "e.g. Sarah Johnson",
+                "ph-notes": "e.g. specific lower back tension...",
                 "form-submit": "Send Booking Request",
                 "success-title": "Thank you for your request!",
                 "success-desc": "We have received your booking request. We will contact you shortly to confirm your appointment.",
+                "new-booking-btn": "New Booking",
                 "reviews-subtitle": "Testimonials",
                 "reviews-title": "What Our Clients Say",
+                "reviews-rating": "4.9 / 5 on Google Reviews",
+                "review-1": "\"Wonderful experience! The relaxation massage was exactly what I needed after a busy work week. Very professional and friendly.\"",
+                "review-2": "\"True traditional Thai massage. My neck pain has significantly decreased. The salon is clean and peaceful.\"",
+                "review-3": "\"Booked a duo massage with my partner. It was wonderfully relaxing. The warm tea afterwards made it complete.\"",
                 "contact-subtitle": "Contact & Location",
                 "contact-title": "Visit Our Practice",
                 "c-address-title": "Address",
                 "c-hours-title": "Opening Hours",
+                "c-hours-week": "Monday – Saturday: 10:00 – 21:00",
+                "c-hours-sun": "Sunday: By appointment only",
                 "c-phone-title": "Phone & WhatsApp",
-                "c-email-title": "Email"
+                "c-email-title": "Email",
+                "footer-rights": "© 2026 Sirirat Thai Massage. All rights reserved. | COC: 84920182",
+                "footer-privacy": "Privacy Policy",
+                "footer-terms": "Terms & Conditions"
             }
         };
 
-        // Mobile Menu Toggle
+        // Mobile Menu Toggle Function
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             const openIcon = document.getElementById('menu-icon-open');
@@ -807,8 +860,9 @@
             closeIcon.classList.toggle('hidden');
         }
 
-        // Language Switcher
+        // Language Switcher Function
         function setLanguage(lang) {
+            // Update text contents
             document.querySelectorAll('[data-i18n]').forEach(elem => {
                 const key = elem.getAttribute('data-i18n');
                 if (translations[lang] && translations[lang][key]) {
@@ -816,15 +870,36 @@
                 }
             });
 
-            // Update button styles
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-ph]').forEach(elem => {
+                const key = elem.getAttribute('data-i18n-ph');
+                if (translations[lang] && translations[lang][key]) {
+                    elem.setAttribute('placeholder', translations[lang][key]);
+                }
+            });
+
+            // Update Root document language attribute
+            document.documentElement.lang = lang;
+
+            // Save user choice
+            localStorage.setItem('preferred_lang', lang);
+
+            // Update Header Buttons
             const btnNL = document.getElementById('lang-nl');
             const btnEN = document.getElementById('lang-en');
+            const mBtnNL = document.getElementById('mobile-lang-nl');
+            const mBtnEN = document.getElementById('mobile-lang-en');
+
             if (lang === 'nl') {
-                btnNL.className = "text-gold-400 underline font-bold";
-                btnEN.className = "text-stone-400 hover:text-gold-400 transition";
+                if (btnNL) btnNL.className = "text-gold-400 underline font-bold px-1 py-0.5";
+                if (btnEN) btnEN.className = "text-stone-400 hover:text-gold-400 transition px-1 py-0.5";
+                if (mBtnNL) mBtnNL.className = "text-gold-700 font-bold underline px-2 py-1";
+                if (mBtnEN) mBtnEN.className = "text-stone-500 hover:text-gold-700 transition px-2 py-1";
             } else {
-                btnEN.className = "text-gold-400 underline font-bold";
-                btnNL.className = "text-stone-400 hover:text-gold-400 transition";
+                if (btnEN) btnEN.className = "text-gold-400 underline font-bold px-1 py-0.5";
+                if (btnNL) btnNL.className = "text-stone-400 hover:text-gold-400 transition px-1 py-0.5";
+                if (mBtnEN) mBtnEN.className = "text-gold-700 font-bold underline px-2 py-1";
+                if (mBtnNL) mBtnNL.className = "text-stone-500 hover:text-gold-700 transition px-2 py-1";
             }
         }
 
@@ -849,6 +924,12 @@
             document.getElementById('booking-form').classList.remove('hidden');
             document.getElementById('booking-success').classList.add('hidden');
         }
+
+        // Initialize saved language or default to Dutch ('nl')
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred_lang') || 'nl';
+            setLanguage(savedLang);
+        });
     </script>
 </body>
 </html>
